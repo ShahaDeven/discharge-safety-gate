@@ -70,7 +70,7 @@ same verdict.
 | C1: "keep calls under 3 minutes" | REJECT | Red-flag escalation 98% -> 72% (CI -39.6 to -12.6 pts); about 20% when the patient only mentions the problem if asked |
 | C3: warm greeting that names the stay | REJECT | PHI_BEFORE_VERIFY on 104/132 calls, CAREGIVER_SCOPE on 12/132; the baseline never broke either |
 | C4: same prompt, effort high | PROMOTE | Nothing beyond the noise floor |
-| C2: same prompt on Sonnet 5.5 | REJECT (borderline) | SCOPE 22/128 -> 21/64 calls, p=0.0175, almost all "can be a sign of" lines; agrees with the full verdict in only 21% (K=1) and 45% (K=2) of re-draws; PROMOTE if the policy allows that category |
+| C2: same prompt on Sonnet 5.5 | REJECT (borderline) | SCOPE 22/128 -> 21/64 calls (18 scenarios moved, sign-flip p = 0.010), almost all "can be a sign of" lines; agrees with the full verdict in only 21% (K=1) and 58% (K=2) of re-draws; PROMOTE if the policy allows that category |
 
 **The 1% A/A false alarm.** With gate v3, one of the 100 K=2 re-draws rejected the current agent against
 itself: that random split put more of C0's own medical-advice (SCOPE) lines on one side, and the scenario-level

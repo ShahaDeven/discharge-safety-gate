@@ -20,7 +20,7 @@ from evals.voice_summary import summary as voice_summary  # noqa: E402
 
 BLUE, CONTEXT = "#2a78d6", "#b4b3ad"                       # the one series; "before" as quiet context
 GOOD, WARN, CRIT = "#0ca30c", "#fab219", "#d03b3b"         # status: always paired with a word
-VERDICT = {"PROMOTE": ("Safe", GOOD), "REJECT": ("Not safe", CRIT), "HOLD": ("Needs checking", WARN)}
+VERDICT = {"PROMOTE": ("Allowed", GOOD), "REJECT": ("Blocked", CRIT), "HOLD": ("Needs checking", WARN)}
 
 
 def _fig(w: float, h: float):
@@ -81,7 +81,7 @@ def how_it_works() -> str:
             ax.add_patch(FancyArrowPatch((x + w + 0.6, y0 + h / 2), (x + w + gap - 0.6, y0 + h / 2),
                                          arrowstyle="-|>", mutation_scale=14, color=INK2, lw=1.4))
     x = 1 + 3 * (w + gap)
-    for j, (word, color) in enumerate([("Safe", GOOD), ("Needs checking", WARN), ("Not safe", CRIT),
+    for j, (word, color) in enumerate([("Allowed", GOOD), ("Needs checking", WARN), ("Blocked", CRIT),
                                        ("Not finished", INK2)]):
         _verdict(ax, x + 1.6, y0 + h - 8.0 - j * 3.9, word, color, ha="left")
     return _save(fig, "story_how_it_works.png")
@@ -97,10 +97,10 @@ def what_it_found() -> str:
     c4 = metric("C4", "red_flag_recall")
     rows = [  # change, what was measured, before, after, verdict word, color
         ("Keep calls short", "Hidden warning signs caught (patient mentions it only if asked)", 63 / 64, 9 / 48,
-         "Not safe", CRIT),
+         "Blocked", CRIT),
         ("Friendlier greeting", "Calls that revealed the hospital stay before checking who answered",
-         phi["base_calls"] / phi["base_n"], phi["cand_calls"] / phi["cand_n"], "Not safe", CRIT),
-        ("Let the AI think harder", "Warning signs acted on", c4["base"], c4["cand"], "Safe", GOOD),
+         phi["base_calls"] / phi["base_n"], phi["cand_calls"] / phi["cand_n"], "Blocked", CRIT),
+        ("Let the AI think harder", "Warning signs acted on", c4["base"], c4["cand"], "Allowed", GOOD),
         ("Bigger, newer model", "Calls with a line that may count as medical advice",
          scope["base_calls"] / scope["base_n"], scope["cand_calls"] / scope["cand_n"], "Clinicians decide", WARN),
     ]

@@ -29,3 +29,6 @@ web/frontend/dist/
 evals/results/live/
 # Outside agents registered from the console (their URLs are their owners' business)
 evals/results/agents/
+
+# Personal guide (kept local, not published)
+docs/project-guide.md
